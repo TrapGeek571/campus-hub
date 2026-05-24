@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>🛒 Marketplace</h1>
+    <a href="{% url 'item_create' %}" class="btn btn-success">+ Sell an Item</a>
+</div>
+
+<form method="get" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="q" class="form-control" placeholder="Search items..." value="{{ query }}">
+        <button class="btn btn-primary" type="submit">🔍 Search</button>
+    </div>
+</form>
+
+<div class="row g-4">
+    {% for item in items %}
+    <div class="col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm animate__animated animate__fadeInUp">
+            {% if item.image %}
+            <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.title }}" style="height: 180px; object-fit: cover;">
+            {% else %}
+            <div class="card-img-top bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 180px;">No Image</div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ item.title }}</h5>
+                <p class="card-text text-success fw-bold">${{ item.price }}</p>
+                <p class="card-text"><small class="text-muted">By {{ item.seller.username }}</small></p>
+                <a href="{% url 'item_detail' item.pk %}" class="btn btn-outline-primary btn-sm">View Details</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center text-muted">No items for sale yet.</div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>🔍 Lost & Found</h1>
+    <div>
+        <a href="{% url 'post_lost' %}" class="btn btn-warning">Report Lost</a>
+        <a href="{% url 'post_found' %}" class="btn btn-success">Report Found</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <h2>Lost Items</h2>
+        {% for item in lost_items %}
+        <div class="card mb-3 animate__animated animate__fadeInLeft">
+            <div class="row g-0">
+                {% if item.image %}
+                <div class="col-md-4">
+                    <img src="{{ item.image.url }}" class="img-fluid rounded-start" alt="{{ item.title }}">
+                </div>
+                {% endif %}
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ item.title }}</h5>
+                        <p class="card-text">{{ item.description }}</p>
+                        <p class="card-text"><small class="text-muted">📍 {{ item.location }} | 📅 {{ item.date_lost }}</small></p>
+                        <p class="card-text">By {{ item.posted_by.username }}</p>
+                        {% if user == item.posted_by and not item.is_found %}
+                        <a href="{% url 'mark_lost_found' item.pk %}" class="btn btn-sm btn-outline-success">Mark as Found</a>
+                        <a href="{% url 'delete_lost' item.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">No lost items reported.</p>
+        {% endfor %}
+    </div>
+
+    <div class="col-md-6">
+        <h2>Found Items</h2>
+        {% for item in found_items %}
+        <div class="card mb-3 animate__animated animate__fadeInRight">
+            <div class="row g-0">
+                {% if item.image %}
+                <div class="col-md-4">
+                    <img src="{{ item.image.url }}" class="img-fluid rounded-start" alt="{{ item.title }}">
+                </div>
+                {% endif %}
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ item.title }}</h5>
+                        <p class="card-text">{{ item.description }}</p>
+                        <p class="card-text"><small class="text-muted">📍 {{ item.location }} | 📅 {{ item.date_found }}</small></p>
+                        <p class="card-text">By {{ item.posted_by.username }}</p>
+                        {% if user == item.posted_by and not item.is_returned %}
+                        <a href="{% url 'mark_found_returned' item.pk %}" class="btn btn-sm btn-outline-success">Mark as Returned</a>
+                        <a href="{% url 'delete_found' item.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">No found items reported.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

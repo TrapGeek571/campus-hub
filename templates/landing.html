@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!-- Hero Section -->
+<section class="text-center py-5 bg-light rounded-3 shadow-sm">
+    <h1 class="display-4 fw-bold text-primary">Welcome to Campus Hub</h1>
+    <p class="lead">The one‑stop platform for students to buy, sell, and reunite with lost items.</p>
+    <div class="mt-4">
+        <a href="{% url 'register' %}" class="btn btn-primary btn-lg me-2 animate__animated animate__pulse animate__infinite">Get Started</a>
+        <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg">Login</a>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="mt-5">
+    <h2 class="text-center mb-4">How It Works</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 text-center p-3 shadow-sm animate__animated animate__fadeInUp">
+                <div class="card-body">
+                    <span class="display-3">🛒</span>
+                    <h5 class="card-title">Marketplace</h5>
+                    <p class="card-text">Sell your old textbooks, gadgets, or dorm essentials. Buy what you need from fellow students.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 text-center p-3 shadow-sm animate__animated animate__fadeInUp">
+                <div class="card-body">
+                    <span class="display-3">🔍</span>
+                    <h5 class="card-title">Lost & Found</h5>
+                    <p class="card-text">Report lost items or post found belongings. Help each other get things back.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 text-center p-3 shadow-sm animate__animated animate__fadeInUp">
+                <div class="card-body">
+                    <span class="display-3">🔒</span>
+                    <h5 class="card-title">Secure & Easy</h5>
+                    <p class="card-text">Create an account in seconds, verify your student identity, and start trading safely.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="mt-5 text-center bg-primary text-white p-4 rounded-3">
+    <h3>Ready to dive in?</h3>
+    <p>Join hundreds of students already using Campus Hub.</p>
+    <a href="{% url 'register' %}" class="btn btn-light btn-lg">Create Free Account</a>
+</section>
+{% endblock %}
